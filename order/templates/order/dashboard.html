@@ -1,0 +1,30 @@
+{% extends "order/base.html" %}
+{% block content %}
+<h1>Painel da equipe: {{ date|date:"d/m/Y" }}</h1>
+
+<form method="get" class="mb-3">
+  <input type="date" name="date" value="{{ date|date:'Y-m-d' }}">
+  <button class="btn btn-sm btn-secondary" type="submit">Ver</button>
+</form>
+
+<h2 class="h4">Pães previstos por horário</h2>
+<table class="table">
+  <tr><th>Horário</th><th>Previstos</th><th>Capacidade</th><th>Situação</th></tr>
+  {% for slot, planned, capacity, status in rows %}
+  <tr>
+    <td>{{ slot }}</td>
+    <td>{{ planned }}</td>
+    <td>{{ capacity }}</td>
+    <td>{% include "order/status_badge.html" %}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2 class="h4">Por tipo de pão</h2>
+<table class="table">
+  <tr><th>Tipo</th><th>Total</th></tr>
+  {% for item in by_bread %}
+  <tr><td>{{ item.bread_type__name }}</td><td>{{ item.total }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

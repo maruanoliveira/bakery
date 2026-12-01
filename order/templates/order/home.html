@@ -1,0 +1,53 @@
+{% extends "order/base.html" %}
+{% block content %}
+<h1>Pão quentinho, sem fila</h1>
+<p class="lead">
+  Conte para a gente quando você pretende buscar o seu pão. Assim a padaria se prepara
+  e você descobre os horários mais tranquilos.
+</p>
+
+<div class="row">
+  {# Esquerda: formulário #}
+  <div class="col-md-5">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </form>
+  </div>
+
+  {# Direita: só aparece depois que o pedido é enviado #}
+  {% if order %}
+  <div class="col-md-7">
+    <h2 class="h4">Obrigado, {{ order.customer_name }}!</h2>
+    <p>
+      Anotamos {{ order.quantity }}x {{ order.bread_type }} para {{ order.date|date:"d/m/Y" }}
+      às {{ order.time_slot }}.
+    </p>
+
+    <div class="alert alert-info">
+      {% include "order/status_badge.html" %}
+      {{ message }}
+    </div>
+
+    {% if suggestions %}
+      <p>Horários mais tranquilos nesse dia:</p>
+      <ul>
+        {% for slot in suggestions %}<li>{{ slot }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <h3 class="h5">Situação do dia {{ order.date|date:"d/m/Y" }}</h3>
+    <table class="table">
+      <tr><th>Horário</th><th>Situação</th></tr>
+      {% for slot, status in rows %}
+      <tr>
+        <td>{{ slot }}</td>
+        <td>{% include "order/status_badge.html" %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{# Selo do status da faixa: cor + texto (não só cor) #}
+{% if status == "low" %}<span class="badge bg-success">Tranquilo</span>
+{% elif status == "busy" %}<span class="badge bg-warning text-dark">Movimentado</span>
+{% else %}<span class="badge bg-danger">Pico de demanda</span>{% endif %}
