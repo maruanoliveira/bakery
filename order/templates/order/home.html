@@ -19,7 +19,7 @@
   {# Direita: só aparece depois que o pedido é enviado #}
   {% if order %}
   <div class="col-md-7">
-    <h2 class="h4">Obrigado, {{ order.customer_name }}!</h2>
+    <h2 class="h4">Obrigado!</h2>
     <p>
       Anotamos {{ order.quantity }}x {{ order.bread_type }} para {{ order.date|date:"d/m/Y" }}
       às {{ order.time_slot }}.

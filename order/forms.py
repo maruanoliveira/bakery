@@ -9,7 +9,7 @@ class OrderForm(forms.ModelForm):
 
     class Meta:
         model = Order
-        fields = ["customer_name", "contact", "date", "time_slot", "bread_type", "quantity"]
+        fields = ["date", "time_slot", "bread_type", "quantity"]
         widgets = {"date": forms.DateInput(attrs={"type": "date"})}
 
     def clean_date(self):

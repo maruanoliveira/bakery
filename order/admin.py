@@ -18,7 +18,6 @@ class TimeSlotAdmin(admin.ModelAdmin):
 # Habilita a visualizacao das intencoes de retirada
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ("customer_name", "date", "time_slot", "bread_type", "quantity", "created_at")
+    list_display = ("date", "time_slot", "bread_type", "quantity", "created_at")
     list_filter = ("date", "time_slot", "bread_type")
-    search_fields = ("customer_name", "contact")
     date_hierarchy = "date"

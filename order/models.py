@@ -50,8 +50,6 @@ class TimeSlot(models.Model):
 class Order(models.Model):
     """Intenção de compra: quem pretende buscar quantos pães, em qual dia e faixa horária."""
 
-    customer_name = models.CharField("nome", max_length=100)
-    contact = models.CharField("contato", max_length=100, blank=True)
     date = models.DateField("data")
     time_slot = models.ForeignKey(TimeSlot, verbose_name="horário", on_delete=models.PROTECT)
     bread_type = models.ForeignKey(BreadType, verbose_name="tipo de pão", on_delete=models.PROTECT)
@@ -62,4 +60,4 @@ class Order(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.customer_name} - {self.quantity}x {self.bread_type} ({self.date} {self.time_slot})"
+        return f"{self.quantity}x {self.bread_type} ({self.date} {self.time_slot})"
