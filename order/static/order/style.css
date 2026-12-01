@@ -1,0 +1,52 @@
+:root {
+  --cor-principal: #b5651d;
+  --cor-fundo: #151515;
+  --cor-texto: #3b2a1a;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* Menu superior */
+.navbar {
+  background-color: var(--cor-principal) !important;
+}
+
+/* Título e texto de abertura da home */
+h1 {
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  margin-bottom: 1.5rem;
+}
+
+/* Formulário (coluna da esquerda) */
+form label {
+  display: block;
+  font-weight: 600;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Botão de enviar */
+.btn-primary {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+}
+
+/* Coluna da direita (confirmação e situação do dia) */
+.alert {
+  margin-top: 1rem;
+}
+
+table {
+  background-color: #fff;
+}
