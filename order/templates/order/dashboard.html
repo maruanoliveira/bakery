@@ -1,5 +1,6 @@
 {% extends "order/base.html" %}
 {% block content %}
+<div class="container py-4">
 <h1>Painel da equipe: {{ date|date:"d/m/Y" }}</h1>
 
 <form method="get" class="mb-3">
@@ -27,4 +28,5 @@
   <tr><td>{{ item.bread_type__name }}</td><td>{{ item.total }}</td></tr>
   {% endfor %}
 </table>
+</div>
 {% endblock %}

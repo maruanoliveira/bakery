@@ -3,6 +3,8 @@
 ## Objetivo 
 Auxiliar a direção da padaria a prever horarios de pico e tipos de pães mais buscados antecipadamente e auxiliar os clientes com previsão de demanda das filas presencialmente, permitindo aos clientes buscar melhores horários ou se anteciparem.
 
+- Objetivo secundario: Site desenvolvido mobile first, ou seja, o foco da experiência é que o cliente acesse pelo celular, pois clientes que querem comprar pães estão muitras vezes em deslocamento ou acabaram de acordar e não vão ligar um computador ou notebook.
+
 Fora do escopo: Não será trabalhado controle ou venda de pães de venda online, apenas auxiliar a administração e clientes na previsão de demanda.
 
 ## Fluxo do site

@@ -1,57 +1,61 @@
 :root {
-  --cor-principal: #b5651d;
-  --cor-fundo: #151515;
-  --cor-texto: #3b2a1a;
+  --laranja: #e4954c;
+  --marrom: #9a5e33;
+  --fundo: #151515;
+  --painel: #212020;
+  --titulo: "Prata", serif;
 }
 
 body {
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
+  --bs-body-bg: var(--fundo);
+  --bs-body-font-family: "Lato", sans-serif;
 }
 
-/* Menu superior */
-.navbar {
-  background-color: var(--cor-principal) !important;
+h1, h2, h3, .navbar-brand { font-family: var(--titulo); }
+
+a { text-decoration: none; }
+
+/* Menu */
+.navbar { background: var(--painel); }
+.navbar a:not(.navbar-brand) { color: #fff; margin-left: 1.5rem; font-weight: 700; }
+.navbar a:hover { color: var(--laranja) !important; }
+
+/* Seção principal com a foto */
+.cover {
+  background: linear-gradient(90deg, rgba(21, 21, 21, .85), rgba(21, 21, 21, .35)),
+              url("cover.png") 75% top / cover;
+  min-height: calc(100vh - 56px);
 }
 
-/* Título e texto de abertura da home */
-h1 {
-  margin-bottom: 0.5rem;
-}
+.assinatura { font: 2.2rem "Great Vibes", cursive; color: var(--laranja); }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+.ponto { color: var(--laranja); }
 
-.lead {
-  margin-bottom: 1.5rem;
-}
-
-/* Formulário (coluna da esquerda) */
-form p {
-  display: block;
-  width: 50%;
-}
-
-form label {
-  display: block;
-  font-weight: 600;
-}
-
-form input,
-form select {
+/* Formulário em duas colunas */
+form.pedido { display: grid; grid-template-columns: 1fr 1fr; column-gap: .75rem; }
+.pedido label { display: block; font-weight: 700; }
+.pedido input, .pedido select {
   width: 100%;
-  padding: 0.4rem;
-  margin-bottom: 0.5rem;
+  height: 44px;
+  padding: 0 .75rem;
+  background: var(--painel);
+  color: #fff;
+  border: 1px solid #444;
 }
 
-/* Botão de enviar */
-.btn-primary {
-  background-color: var(--cor-principal);
-  border-color: var(--cor-principal);
+.botao {
+  grid-column: 1 / -1;
+  padding: .8rem;
+  background: var(--laranja);
+  color: #fff;
+  border: 0;
+  font-weight: 700;
+  text-transform: uppercase;
 }
+.botao:hover { background: var(--marrom); }
 
-/* Coluna da direita (confirmação e situação do dia) */
-.alert {
-  margin-top: 1rem;
-}
-
-table {
-  background-color: #fff;
-}
+/* Resultado */
+.resultado { background: rgba(33, 32, 32, .95); border-top: 3px solid var(--laranja); }
+.resultado h2, .resultado h3 { color: var(--laranja); }
+.horarios { max-height: 320px; overflow-y: auto; }
+.horarios .table { --bs-table-bg: transparent; }
