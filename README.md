@@ -1,6 +1,7 @@
 # Aplicação (Bakery in Time)
 - Aluno: Maruan Oliveira
 - Curso: EADG2286-EADADS8A-202611
+- URL projeto Github: https://github.com/maruanoliveira/bakery
 
 ## Objetivo 
 Auxiliar a direção da padaria a prever horarios de pico e tipos de pães mais buscados antecipadamente e auxiliar os clientes com previsão de demanda das filas presencialmente, permitindo aos clientes buscar melhores horários ou se anteciparem.
